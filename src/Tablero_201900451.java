@@ -94,23 +94,23 @@ public class Tablero_201900451 {
         if (f < 0 || f >= filas || c < 0 || c >= columnas) return false;
         if (descubierto[f][c]) return false;
         descubierto[f][c] = true;
-        if (!esMina[f][c] && adyacentes[f][c] == 0) {
+        if (!esMina[f][c]) {
             abrirCamino(f, c);
         }
         return true;
     }
 
     void abrirCamino(int f, int c) {
-        for (int di = -1; di <= 1; di++) {
-            for (int dj = -1; dj <= 1; dj++) {
-                int ni = f + di;
-                int nj = c + dj;
-                if (ni >= 0 && ni < filas && nj >= 0 && nj < columnas) {
-                    if (!descubierto[ni][nj] && !esMina[ni][nj]) {
-                        descubierto[ni][nj] = true;
-                        if (adyacentes[ni][nj] == 0) {
-                            abrirCamino(ni, nj);
-                        }
+        int[] dFila = {-1, 1, 0, 0};
+        int[] dCol  = {0, 0, -1, 1};
+        for (int d = 0; d < 4; d++) {
+            int ni = f + dFila[d];
+            int nj = c + dCol[d];
+            if (ni >= 0 && ni < filas && nj >= 0 && nj < columnas) {
+                if (!descubierto[ni][nj] && !esMina[ni][nj]) {
+                    descubierto[ni][nj] = true;
+                    if (adyacentes[ni][nj] == 0) {
+                        abrirCamino(ni, nj);
                     }
                 }
             }

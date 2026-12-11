@@ -65,11 +65,15 @@ public class Main_201900451 {
                 String[] partes = coord.split(",");
                 int f = Integer.parseInt(partes[0]) - 1;
                 int c = Integer.parseInt(partes[1]) - 1;
-                tablero.voltear(f, c);
-                if (tablero.esMina(f, c)) {
-                    tablero.mostrarTableroCompleto();
-                    System.out.println("PISASTE UNA MINA! PERDISTE :(");
-                    termino = true;
+                System.out.print("Desea aceptar los datos? (Y/N): ");
+                String confirm = lector.nextLine().trim().toUpperCase();
+                if (confirm.equals("Y")) {
+                    tablero.voltear(f, c);
+                    if (tablero.esMina(f, c)) {
+                        tablero.mostrarTableroCompleto();
+                        System.out.println("PISASTE UNA MINA! PERDISTE :(");
+                        termino = true;
+                    }
                 }
             } else if (op.equals("R")) {
                 tablero = new Tablero_201900451(filas, columnas, minas);
