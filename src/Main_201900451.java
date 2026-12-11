@@ -1,4 +1,4 @@
-import java.util.Scanner;
+﻿import java.util.Scanner;
 
 public class Main_201900451 {
 
@@ -35,10 +35,13 @@ public class Main_201900451 {
         String opcion = lector.nextLine().trim();
         switch (opcion) {
             case "1":
+                jugar(4, 4, 4);
                 break;
             case "2":
+                jugar(6, 6, 8);
                 break;
             case "3":
+                jugar(8, 8, 12);
                 break;
             case "4":
                 return true;
@@ -46,5 +49,10 @@ public class Main_201900451 {
                 System.out.println("Opcion no valida. Intente de nuevo.");
         }
         return false;
+    }
+
+    static void jugar(int filas, int columnas, int minas) {
+        Tablero_201900451 tablero = new Tablero_201900451(filas, columnas, minas);
+        tablero.mostrarTablero();
     }
 }
