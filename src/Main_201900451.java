@@ -53,6 +53,6 @@ public class Main_201900451 {
 
     static void jugar(int filas, int columnas, int minas) {
         Tablero_201900451 tablero = new Tablero_201900451(filas, columnas, minas);
-        tablero.mostrarTablero();
+        tablero.mostrarTableroOculto();
     }
 }
