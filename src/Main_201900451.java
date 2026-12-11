@@ -1,4 +1,4 @@
-﻿import java.util.Scanner;
+import java.util.Scanner;
 
 public class Main_201900451 {
 
@@ -53,6 +53,29 @@ public class Main_201900451 {
 
     static void jugar(int filas, int columnas, int minas) {
         Tablero_201900451 tablero = new Tablero_201900451(filas, columnas, minas);
-        tablero.mostrarTableroOculto();
+        boolean termino = false;
+        while (!termino) {
+            tablero.mostrarTablero();
+            System.out.println("--------------------------------------------------");
+            System.out.print("Opcion (V=Voltear, R=Reiniciar, S=Salir): ");
+            String op = lector.nextLine().trim().toUpperCase();
+            if (op.equals("V")) {
+                System.out.print("Fila,Columna: ");
+                String coord = lector.nextLine().trim();
+                String[] partes = coord.split(",");
+                int f = Integer.parseInt(partes[0]) - 1;
+                int c = Integer.parseInt(partes[1]) - 1;
+                tablero.voltear(f, c);
+                if (tablero.esMina(f, c)) {
+                    tablero.mostrarTableroCompleto();
+                    System.out.println("PISASTE UNA MINA! PERDISTE :(");
+                    termino = true;
+                }
+            } else if (op.equals("R")) {
+                tablero = new Tablero_201900451(filas, columnas, minas);
+            } else if (op.equals("S")) {
+                termino = true;
+            }
+        }
     }
 }

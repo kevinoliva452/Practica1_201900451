@@ -1,4 +1,4 @@
-﻿import java.util.Random;
+import java.util.Random;
 
 public class Tablero_201900451 {
 
@@ -7,6 +7,7 @@ public class Tablero_201900451 {
     int numMinas;
     boolean[][] esMina;
     int[][] adyacentes;
+    boolean[][] descubierto;
 
     public Tablero_201900451(int filas, int columnas, int numMinas) {
         this.filas = filas;
@@ -14,6 +15,7 @@ public class Tablero_201900451 {
         this.numMinas = numMinas;
         esMina = new boolean[filas][columnas];
         adyacentes = new int[filas][columnas];
+        descubierto = new boolean[filas][columnas];
         colocarMinas();
         calcularAdyacentes();
     }
@@ -56,6 +58,26 @@ public class Tablero_201900451 {
         System.out.println();
         for (int i = 0; i < filas; i++) {
             for (int j = 0; j < columnas; j++) {
+                if (descubierto[i][j]) {
+                    if (esMina[i][j]) {
+                        System.out.print("[*]");
+                    } else if (adyacentes[i][j] == 0) {
+                        System.out.print("[ ]");
+                    } else {
+                        System.out.print("[" + adyacentes[i][j] + "]");
+                    }
+                } else {
+                    System.out.print("[X]");
+                }
+            }
+            System.out.println();
+        }
+    }
+
+    void mostrarTableroCompleto() {
+        System.out.println();
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
                 if (esMina[i][j]) {
                     System.out.print("[*]");
                 } else if (adyacentes[i][j] == 0) {
@@ -68,13 +90,34 @@ public class Tablero_201900451 {
         }
     }
 
-    void mostrarTableroOculto() {
-        System.out.println();
-        for (int i = 0; i < filas; i++) {
-            for (int j = 0; j < columnas; j++) {
-                System.out.print("[X]");
-            }
-            System.out.println();
+    boolean voltear(int f, int c) {
+        if (f < 0 || f >= filas || c < 0 || c >= columnas) return false;
+        if (descubierto[f][c]) return false;
+        descubierto[f][c] = true;
+        if (!esMina[f][c] && adyacentes[f][c] == 0) {
+            abrirCamino(f, c);
         }
+        return true;
+    }
+
+    void abrirCamino(int f, int c) {
+        for (int di = -1; di <= 1; di++) {
+            for (int dj = -1; dj <= 1; dj++) {
+                int ni = f + di;
+                int nj = c + dj;
+                if (ni >= 0 && ni < filas && nj >= 0 && nj < columnas) {
+                    if (!descubierto[ni][nj] && !esMina[ni][nj]) {
+                        descubierto[ni][nj] = true;
+                        if (adyacentes[ni][nj] == 0) {
+                            abrirCamino(ni, nj);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    boolean esMina(int f, int c) {
+        return esMina[f][c];
     }
 }
