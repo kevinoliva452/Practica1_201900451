@@ -20,7 +20,7 @@ public class Tablero_201900451 {
         calcularAdyacentes();
     }
 
-    void colocarMinas() {
+    public void colocarMinas() {
         Random rand = new Random();
         int puestas = 0;
         while (puestas < numMinas) {
@@ -33,28 +33,31 @@ public class Tablero_201900451 {
         }
     }
 
-    void calcularAdyacentes() {
+    public void calcularAdyacentes() {
         for (int i = 0; i < filas; i++) {
             for (int j = 0; j < columnas; j++) {
                 if (!esMina[i][j]) {
                     int cuenta = 0;
                     for (int di = -1; di <= 1; di++) {
                         for (int dj = -1; dj <= 1; dj++) {
-                            if (di == 0 && dj == 0) continue;
+                            if (di != 0 || dj != 0){
                             int ni = i + di;
                             int nj = j + dj;
                             if (ni >= 0 && ni < filas && nj >= 0 && nj < columnas) {
-                                if (esMina[ni][nj]) cuenta++;
+                                if (esMina[ni][nj]){
+                                    cuenta++;
+                                }
                             }
                         }
+                        }
                     }
-                    adyacentes[i][j] = cuenta;
+                    adyacentes[i][j] = cuenta; // valor de minas vecinas en la posicion actual de los primeros for que recorrend las posiciones de la matriz
                 }
             }
         }
     }
 
-    void mostrarTablero() {
+    public void mostrarTablero() {
         System.out.println();
         for (int i = 0; i < filas; i++) {
             for (int j = 0; j < columnas; j++) {
@@ -69,12 +72,13 @@ public class Tablero_201900451 {
                 } else {
                     System.out.print("[X]");
                 }
+               // System.out.println();
             }
-            System.out.println();
+          System.out.println();
         }
     }
 
-    void mostrarTableroCompleto() {
+    public void mostrarTableroCompleto() {
         System.out.println();
         for (int i = 0; i < filas; i++) {
             for (int j = 0; j < columnas; j++) {
@@ -90,17 +94,21 @@ public class Tablero_201900451 {
         }
     }
 
-    boolean voltear(int f, int c) {
-        if (f < 0 || f >= filas || c < 0 || c >= columnas) return false;
-        if (descubierto[f][c]) return false;
-        descubierto[f][c] = true;
+    public boolean voltear(int f, int c) {
+        if (f < 0 || f >= filas || c < 0 || c >= columnas) {
+             return false;
+        }
+        if (descubierto[f][c]){
+            return false;
+        }
+         descubierto[f][c] = true;
         if (!esMina[f][c]) {
             abrirCamino(f, c);
         }
         return true;
     }
 
-    void abrirCamino(int f, int c) {
+    public void abrirCamino(int f, int c) {
         int[] dFila = {-1, 1, 0, 0};
         int[] dCol  = {0, 0, -1, 1};
         for (int d = 0; d < 4; d++) {
@@ -117,7 +125,18 @@ public class Tablero_201900451 {
         }
     }
 
-    boolean esMina(int f, int c) {
+    public boolean esMina(int f, int c) {
         return esMina[f][c];
+    }
+
+    public boolean verificarVictoria() {
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                if (!esMina[i][j] && !descubierto[i][j]) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

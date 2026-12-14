@@ -2,19 +2,29 @@ import java.util.Scanner;
 
 public class Main_201900451 {
 
-    static Scanner lector = new Scanner(System.in);
+    Scanner lector = new Scanner(System.in);
 
     public static void main(String[] args) {
+        new Main_201900451().iniciar();
+    }
+
+    public void iniciar() {
         mostrarPantallainicial();
-        lector.nextLine();
+        System.out.println("desea jugar? Si escriba (Y) no escriba (N)");
+        String confirm = lector.nextLine().trim().toUpperCase();
+            if(confirm.equals("Y")){
         boolean salir = false;
         while (!salir) {
             salir = mostrarMenuPrincipal();
         }
+        }else{
         System.out.println("Hasta pronto!");
+        }
     }
 
-    public static void mostrarPantallainicial() {
+                
+
+    public void mostrarPantallainicial() {
         System.out.println("Kevin Alejandro Oliva Rodriguez");
         System.out.println("201900451");
         System.out.println("IPC1 \"A\" Practica 1");
@@ -23,7 +33,7 @@ public class Main_201900451 {
         System.out.print("Presione Enter para continuar...");
     }
 
-    public static boolean mostrarMenuPrincipal() {
+    public boolean mostrarMenuPrincipal() {
         System.out.println("--------------------------------------------------");
         System.out.println("                  BUSCAMINAS!!!");
         System.out.println("             1. Principiante");
@@ -51,7 +61,7 @@ public class Main_201900451 {
         return false;
     }
 
-    static void jugar(int filas, int columnas, int minas) {
+    public void jugar(int filas, int columnas, int minas) {
         Tablero_201900451 tablero = new Tablero_201900451(filas, columnas, minas);
         boolean termino = false;
         while (!termino) {
@@ -72,6 +82,10 @@ public class Main_201900451 {
                     if (tablero.esMina(f, c)) {
                         tablero.mostrarTableroCompleto();
                         System.out.println("PISASTE UNA MINA! PERDISTE :(");
+                        termino = true;
+                    } else if (tablero.verificarVictoria()) {
+                        tablero.mostrarTablero();
+                        System.out.println("GANASTE! TODAS LAS MINAS EVITADAS :)");
                         termino = true;
                     }
                 }
