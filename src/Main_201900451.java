@@ -10,16 +10,12 @@ public class Main_201900451 {
 
     public void iniciar() {
         mostrarPantallainicial();
-        System.out.println("desea jugar? Si escriba (Y) no escriba (N)");
-        String confirm = lector.nextLine().trim().toUpperCase();
-            if(confirm.equals("Y")){
+        lector.nextLine();
         boolean salir = false;
         while (!salir) {
             salir = mostrarMenuPrincipal();
         }
-        }else{
         System.out.println("Hasta pronto!");
-        }
     }
 
                 
@@ -38,7 +34,7 @@ public class Main_201900451 {
         System.out.println("                  BUSCAMINAS!!!");
         System.out.println("             1. Principiante");
         System.out.println("             2. Intermedio");
-        System.out.println("             3. Experto");
+        System.out.println("             3. Avanzado");
         System.out.println("             4. Salir");
         System.out.println("--------------------------------------------------");
         System.out.print("Ingrese Opcion: ");
